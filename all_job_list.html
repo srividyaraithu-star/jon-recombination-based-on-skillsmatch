@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Jobs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand text-warning fw-bold" href="/">AI Job Finder</a>
+        <a href="/add_job" class="btn btn-success">Add Job</a>
+    </div>
+</nav>
+
+<main class="container py-5">
+    <h1 class="h3 mb-4">All Jobs</h1>
+
+    {% if jobs|length == 0 %}
+        <div class="alert alert-info">No jobs have been added yet.</div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover bg-white">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Skills Required</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.title }}</td>
+                        <td>{{ job.skills }}</td>
+                        <td>{{ job.location }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <a href="/welcome" class="btn btn-secondary">Back</a>
+</main>
+
+<script src="{{ url_for('static', filename='voice.js') }}"></script>
+
+</body>
+</html>

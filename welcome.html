@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to job portal</title>
+
+    <style>
+        body {
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d');
+            background-size:cover;
+            background-position:center;
+            color:white;
+        }
+
+        /* 🔝 TOP RIGHT NAV */
+        .top-nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .top-btn {
+            padding: 8px 14px;
+            margin-left: 8px;
+            border-radius: 6px;
+            border: none;
+            background-color: #ff7f50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .top-btn:hover {
+            background-color: #ff4500;
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding:40px;
+            border-radius:15px;
+            text-align:center;
+            width:350px;
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #ff7f50;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #ff4500;
+            transform: scale(1.05);
+        }
+
+        .start {
+            background: #28a745;
+        }
+
+        .start:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ✅ TOP RIGHT BUTTONS (OUTSIDE CARD) -->
+<div class="top-nav">
+    <button id="loginBtn" onclick="goLogin()" class="top-btn">Login</button>
+<button id="registerBtn" onclick="goRegister()" class="top-btn">Register</button>
+<button id="homeBtn" onclick="goHome()" class="top-btn">All Job Portal</button>
+<button id="addJobBtn" onclick="goAddJob()" class="top-btn">Add Job</button>
+</div>
+
+<!-- ✅ CENTER CARD -->
+<div class="card">
+
+    <h1 id="title">Welcome to Job Portal</h1>
+
+    <!-- Language -->
+    <div>
+        <button onclick="setLanguage('en')" class="btn">English</button>
+        <button onclick="setLanguage('te')" class="btn">తెలుగు</button>
+        <button onclick="setLanguage('hi')" class="btn">हिंदी</button>
+    </div>
+
+    <!-- Voice -->
+    <div style="margin-top: 20px;">
+        <button id="voiceBtn" onclick="startVoice()" class="btn">
+            🎤 Use Voice / Camera
+        </button>
+        <button type="button" onclick="startVoice()" style="width:100%;padding:10px;">
+🎤 Speak
+</button>
+    </div>
+
+    <!-- Start -->
+    <div style="margin-top: 20px;">
+        <button id="startBtn" onclick="startApp()" class="btn start">
+            Start Using App
+        </button>
+    </div>
+
+</div>
+
+<!-- ✅ SCRIPT -->
+<script>
+
+let selectedLanguage = 'en';
+
+function setLanguage(lang) {
+    selectedLanguage = lang;
+    localStorage.setItem('language', lang);
+
+    if(lang === "te") {
+        document.getElementById("title").innerText = "జాబ్ పోర్టల్‌కు స్వాగతం";
+        document.getElementById("voiceBtn").innerText = "🎤 వాయిస్ / కెమెరా ఉపయోగించండి";
+        document.getElementById("startBtn").innerText = "ప్రారంభించండి";
+
+        document.getElementById("loginBtn").innerText = "లాగిన్";
+        document.getElementById("registerBtn").innerText = "రిజిస్టర్";
+        document.getElementById("homeBtn").innerText = "అన్ని ఉద్యోగాలు";
+        document.getElementById("addJobBtn").innerText = "ఉద్యోగం జోడించండి";
+    }
+    else if(lang === "hi") {
+        document.getElementById("title").innerText = "जॉब पोर्टल में आपका स्वागत है";
+        document.getElementById("voiceBtn").innerText = "🎤 वॉयस / कैमरा उपयोग करें";
+        document.getElementById("startBtn").innerText = "शुरू करें";
+
+        document.getElementById("loginBtn").innerText = "लॉगिन";
+        document.getElementById("registerBtn").innerText = "रजिस्टर";
+        document.getElementById("homeBtn").innerText = "सभी नौकरियां";
+        document.getElementById("addJobBtn").innerText = "नौकरी जोड़ें";
+    }
+    else {
+        document.getElementById("title").innerText = "Welcome to Job Portal";
+        document.getElementById("voiceBtn").innerText = "🎤 Use Voice / Camera";
+        document.getElementById("startBtn").innerText = "Start Using App";
+
+        document.getElementById("loginBtn").innerText = "Login";
+        document.getElementById("registerBtn").innerText = "Register";
+        document.getElementById("homeBtn").innerText = "All Job Portal";
+        document.getElementById("addJobBtn").innerText = "Add Job";
+    }
+}
+
+
+
+function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice not supported");
+        return;
+    }
+
+    var recognition = new webkitSpeechRecognition();
+
+    recognition.lang = selectedLanguage === 'en' ? 'en-IN' :
+                       selectedLanguage === 'te' ? 'te-IN' : 'hi-IN';
+
+    recognition.start();
+
+    recognition.onresult = function(e) {
+        let spokenText = e.results[0][0].transcript;
+        alert("You said: " + spokenText);
+    }
+}
+
+function startApp() {
+    let lang = localStorage.getItem('language') || 'en';
+
+    if(lang === "te") window.location.href = "/te";
+    else if(lang === "hi") window.location.href = "/hi";
+    else window.location.href = "/en";
+}
+function goLogin() {
+    window.location.href = "/login";
+}
+
+function goRegister() {
+    window.location.href = "/register";
+}
+
+function goAllJobPortal() {
+    window.location.href = "/all_jobs";
+}
+
+function goHome() {
+    window.location.href = "/all_jobs";
+}
+
+function goAddJob() {
+    window.location.href = "/add_job";
+}
+
+
+
+</script>
+<script src="{{ url_for('static', filename='voice.js') }}"></script>
+
+</body>
+</html>
